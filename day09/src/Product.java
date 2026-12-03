@@ -1,5 +1,5 @@
 
-import java.util.Objects;
+
 
 public record Product(String name, int price) {
     public Product{

@@ -25,6 +25,12 @@ public class Shop {
 
         int total = discount.apply(sum);
 
+        boolean paid = payment.pay(total);
+        if(!paid){
+            System.out.println("Оплата не прошла: " + payment.name() + ", нужно " + total + " ₸");
+            return;
+        }
+
         System.out.println(payment.receipt(total));
         notifier.send(email, total);
         logger.log(product, total);
