@@ -23,6 +23,9 @@ public class MyArrayList {
             throw new IndexOutOfBoundsException("Индекс " + index + ", размер " + size);
         }
     }
+
+    //потому что get(i) это просто data[i] мы просто берем элемент а не изменяем массив поэтому O(1)
+    // а remove(i) нужно вдвигать все элементы массива поэтому O(n)
     public String get(int index){
        checkIndex(index);
        return data[index];
@@ -33,6 +36,8 @@ public class MyArrayList {
         data[index] = value;
     }
 
+    //потому что get(i) это просто data[i] мы просто берем элемент а не изменяем массив поэтому O(1)
+    // а remove(i) нужно вдвигать все элементы массива поэтому O(n)
     public String remove(int index){
         checkIndex(index);
         String removed = data[index];
@@ -40,6 +45,8 @@ public class MyArrayList {
             data[i] = data[i+1];
         }
         size--;
+        // Обнуляем ячейку: иначе массив держит ссылку на удалённый объект,
+        // и сборщик мусора (GC) не сможет его освободить — утечка памяти.
         data[size] = null;
         return removed;
     }
