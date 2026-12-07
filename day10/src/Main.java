@@ -24,6 +24,32 @@ public class Main {
         library.borrow(1, "Ерасыл");
         System.out.println(abay);
 
+        library.borrow(4, "Айгерим");
+        System.out.println("borrow(4, \"Айгерим\") = выдано: " + forbes);
+        library.returnItem(4);
+        System.out.println("returnItem(4) = возвращено: " + forbes);
+
+        try {
+            library.returnItem(2);
+            System.out.println("returnItem(2) = возвращено (ОШИБКА: так быть не должно!)");
+        } catch (IllegalStateException e) {
+            System.out.println("returnItem(2) -> " + e.getClass().getSimpleName() + ": " + e.getMessage());
+        }
+
+        try {
+            library.borrow(5, "Ерасыл");
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+
+
+        try {
+            new Book("Старая книга", 1330, "Неизвестный", Genre.FICTION);
+        } catch (IllegalArgumentException e) {
+            System.out.println("new Book(\"Старая книга\", 1300, ...) -> " + e.getMessage());
+        }
+
+
         try {
             library.borrow(1, "Айгерим");
             System.out.println("borrow(1, \"Айгерим\") = выдано (ОШИБКА: так быть не должно!)");
@@ -57,3 +83,17 @@ public class Main {
     }
 }
 
+
+// abstract: "просто вещи" в библиотеке не бывает — только книга или журнал.
+// У общей вещи нет правильного loanDays(), поэтому каждый наследник обязан
+// написать свою реализацию (иначе не скомпилируется).
+
+
+// Без public (package-private): выдавать и возвращать можно только через Library —
+// она проверяет, что вещь есть в библиотеке (findById). С public любой код мог бы
+// "выдать" книгу в обход библиотеки, даже ту, которую в неё не добавили.
+
+
+// List.copyOf — неизменяемая копия: снаружи нельзя add/remove/clear,
+// иначе можно было бы обойти проверки add() (например, добавить null)
+// и сломать библиотеку без её ведома. Менять список — только через методы Library.

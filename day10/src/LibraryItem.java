@@ -26,7 +26,7 @@ public abstract class LibraryItem {
     }
 
     void giveBack(){
-        if(status == ItemStatus.AVAILABLE) throw new IllegalArgumentException("Книга #" + id + " доступен ");
+        if(status == ItemStatus.AVAILABLE) throw new IllegalStateException("Книга #" + id + " доступен ");
 
         status = ItemStatus.AVAILABLE;
         this.reader = null;
