@@ -39,14 +39,14 @@ public class Main {
         try {
             library.borrow(5, "Ерасыл");
         } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
+            System.out.println("borrow(5, \"Ерасыл\") -> " + e.getClass().getSimpleName() + ": " + e.getMessage());
         }
 
 
         try {
             new Book("Старая книга", 1330, "Неизвестный", Genre.FICTION);
         } catch (IllegalArgumentException e) {
-            System.out.println("new Book(\"Старая книга\", 1300, ...) -> " + e.getMessage());
+            System.out.println("new Book(\"Старая книга\", 1330, ...) -> " + e.getMessage());
         }
 
 
@@ -60,8 +60,8 @@ public class Main {
         try{
             Book error = new Book("", 2020, "Кто-то", Genre.FICTION);
         }
-        catch (IllegalArgumentException e){
-            System.out.println(e.getMessage());
+        catch (IllegalArgumentException e) {
+            System.out.println("new Book(\"\", 2020, ...) -> " + e.getClass().getSimpleName() + ": " + e.getMessage());
         }
 
         library.returnItem(1);
@@ -82,18 +82,3 @@ public class Main {
         }
     }
 }
-
-
-// abstract: "просто вещи" в библиотеке не бывает — только книга или журнал.
-// У общей вещи нет правильного loanDays(), поэтому каждый наследник обязан
-// написать свою реализацию (иначе не скомпилируется).
-
-
-// Без public (package-private): выдавать и возвращать можно только через Library —
-// она проверяет, что вещь есть в библиотеке (findById). С public любой код мог бы
-// "выдать" книгу в обход библиотеки, даже ту, которую в неё не добавили.
-
-
-// List.copyOf — неизменяемая копия: снаружи нельзя add/remove/clear,
-// иначе можно было бы обойти проверки add() (например, добавить null)
-// и сломать библиотеку без её ведома. Менять список — только через методы Library.

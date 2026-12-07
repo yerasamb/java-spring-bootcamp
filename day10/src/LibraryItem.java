@@ -1,3 +1,6 @@
+// abstract: "просто вещи" в библиотеке не бывает — только книга или журнал.
+// У общей вещи нет правильного loanDays(), поэтому каждый наследник обязан
+// написать свою реализацию (иначе не скомпилируется).
 public abstract class LibraryItem {
     private static int counter = 0;
     private final int id;
@@ -16,6 +19,9 @@ public abstract class LibraryItem {
 
     public abstract int loanDays();
 
+    // Без public (package-private): выдавать и возвращать можно только через Library —
+    // она проверяет, что вещь есть в библиотеке (findById). С public любой код мог бы
+    // "выдать" книгу в обход библиотеки, даже ту, которую в неё не добавили.
     void borrow(String reader){
 
         if(status == ItemStatus.BORROWED) throw new IllegalStateException("Книга #" + id + " уже выдана: " + this.reader);

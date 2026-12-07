@@ -53,6 +53,9 @@ public class Library {
         item.giveBack();
     }
 
+    // List.copyOf — неизменяемая копия: снаружи нельзя add/remove/clear,
+    // иначе можно было бы обойти проверки add() (например, добавить null)
+    // и сломать библиотеку без её ведома. Менять список — только через методы Library.
     public List<LibraryItem> getItems(){
         return List.copyOf(items);
     }
