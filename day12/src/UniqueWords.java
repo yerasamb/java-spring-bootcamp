@@ -16,7 +16,9 @@ public class UniqueWords {
     }
     static Set<String> uniqueWords(String text){
         List<String> words = toWords(text);
-        //потому что нам надо вывести как точно так же
+        //LinkedHashSet потому что там как пришли и так будет пишется
+        // а остальные двое например TreeSet будет сортировать по алфавиту так что не гарантировано
+        // что будет в том порядке в котором пришли а насчет HashSet это не будет гарантировано
         LinkedHashSet<String> w = new LinkedHashSet<>(words);
          return w;
     }
@@ -39,6 +41,8 @@ public class UniqueWords {
         return res;
     }
 
+    //потому что это два разных стринга а не один стринг так что
+    // они не одинаковые нам же нужно вывести одинаковые слова в двух стрингах
     static Set<String> common(String a, String b){
         List<String> word1 = toWords(a);
         List<String> word2 = toWords(b);
@@ -46,12 +50,9 @@ public class UniqueWords {
         Set<String> set1 = new HashSet<>(word1);
         Set<String> set2 = new HashSet<>(word2);
 
-        List<String> copy1 = new ArrayList<>(set1);
-        List<String> copy2 = new ArrayList<>(set2);
-
         List<String> complete = new ArrayList<>();
-        complete.addAll(copy1);
-        complete.addAll(copy2);
+        complete.addAll(set1);
+        complete.addAll(set2);
 
         Set<String> seen = new HashSet<>();
         Set<String> res = new HashSet<>();
