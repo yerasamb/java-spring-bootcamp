@@ -41,8 +41,10 @@ public class UniqueWords {
         return res;
     }
 
-    //потому что это два разных стринга а не один стринг так что
-    // они не одинаковые нам же нужно вывести одинаковые слова в двух стрингах
+    // Сначала убираем повторы ВНУТРИ каждого текста (set1, set2),
+    // иначе "java java java" + "spring" дал бы [java], хотя во втором тексте его нет.
+    // После этого слово встретится в complete дважды, только если оно есть в ОБОИХ текстах,
+    // поэтому seen.add(...) == false означает «слово общее».
     static Set<String> common(String a, String b){
         List<String> word1 = toWords(a);
         List<String> word2 = toWords(b);
