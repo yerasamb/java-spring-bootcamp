@@ -12,7 +12,7 @@ public class StudentRegistry {
         return copy;
     }
     //потому что если у нас совпадет баллы
-    // то будем сравнивать по именам(как в 2 теории сет может не посчитать другой элемент
+    // срабатывает только когда первое сравнение вернуло 0.
     List<Student> ranking(){
 
       Comparator<Student> byGrade =Comparator.comparingInt(Student::grade).reversed()
