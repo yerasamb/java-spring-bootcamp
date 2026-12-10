@@ -2,6 +2,8 @@ import java.util.*;
 
 public class StudentRegistry {
     List<Student> students = new ArrayList<>();
+    LruCache<String, Student> cache = new LruCache<>(3);
+
     void add(Student s){
         if(s == null) throw new IllegalArgumentException("This can not be null");
         students.add(s);
@@ -31,5 +33,44 @@ public class StudentRegistry {
             result.add(rank.get(i));
         }
         return result;
+    }
+
+    Map<Integer, Integer> gradeFrequency(){
+        List<Integer> grades = new ArrayList<>();
+        for(Student s : students){
+            grades.add(s.grade());
+        }
+        System.out.println(grades);
+        Map<Integer, Integer> myMap = new HashMap<>();
+        int count = 1;
+        for(int i : grades){
+            if(myMap.containsKey(i)){
+                count++;
+                myMap.put(i, count);
+            }else{
+                myMap.put(i, 1);
+            }
+        }
+
+        return myMap;
+    }
+
+    Student findByName(String name) {
+        if (name == null) throw new IllegalArgumentException("Name can not be null");
+
+        Student cached = cache.get(name);
+        if (cached != null) {
+            System.out.println("кэш: " + name);
+            return cached;
+        }
+
+        System.out.println("поиск по списку: " + name);
+        for (Student s : students) {
+            if (s.name().equals(name)) {
+                cache.put(s.name(), s);
+                return s;
+            }
+        }
+        return null;
     }
 }
