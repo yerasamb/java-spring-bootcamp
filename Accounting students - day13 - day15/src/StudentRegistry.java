@@ -36,22 +36,15 @@ public class StudentRegistry {
     }
 
     Map<Integer, Integer> gradeFrequency(){
-        List<Integer> grades = new ArrayList<>();
-        for(Student s : students){
-            grades.add(s.grade());
-        }
-        System.out.println(grades);
-        Map<Integer, Integer> myMap = new HashMap<>();
-        int count = 1;
-        for(int i : grades){
-            if(myMap.containsKey(i)){
-                count++;
-                myMap.put(i, count);
+        Map<Integer, Integer> myMap = new TreeMap<>();
+        for(Student i : students){
+            int grade = i.grade();
+            if(myMap.containsKey(grade)){
+                myMap.put(grade, myMap.get(grade) + 1);
             }else{
-                myMap.put(i, 1);
+                myMap.put(grade, 1);
             }
         }
-
         return myMap;
     }
 

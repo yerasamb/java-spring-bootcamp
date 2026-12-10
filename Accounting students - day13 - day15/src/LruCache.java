@@ -7,7 +7,7 @@ public class LruCache<K, V> extends LinkedHashMap<K, V> {
     public LruCache(int capacity) {
         // TODO: комментарий своими словами — что сломается, если здесь false?
         //то есть сломается этот принцип LRU мы не используем самый свежий вариант
-        super(16, 0.75f, false);
+        super(16, 0.75f, true);
         this.capacity = capacity;
     }
 
