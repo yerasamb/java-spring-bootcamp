@@ -38,11 +38,11 @@ public class Main {
         System.out.println("TreeSet по оценке + thenComparing, size = " + gradeThenName.size());
 
         StudentRegistry r = new StudentRegistry();
-        r.add(new Student("Ерасыл", 90));
-        r.add(new Student("Айман", 75));
-        r.add(new Student("Бакыт", 90));
-        r.add(new Student("Дана", 82));
-        r.add(new Student("Нурлан", 60));
+        r.add(new Student("Аня", 90));
+        r.add(new Student("Бек", 75));
+        r.add(new Student("Вика", 90));
+        r.add(new Student("Дана", 100));
+        r.add(new Student("Ерлан", 60));
 
 
         // ===== Частотный словарь =====
@@ -55,20 +55,20 @@ public class Main {
         // Аня  — список
         // Бек  — список
         // Вика — список
-        // Аня  — список
-        // Дана — кэш
-        // Бек  — список
-        System.out.println("findByName(\"Аня\") = " + reg.findByName("Аня"));
-        System.out.println("findByName(\"Бек\") = " + reg.findByName("Бек"));
-        System.out.println("findByName(\"Вика\") = " + reg.findByName("Вика"));
-        System.out.println("findByName(\"Аня\") = " + reg.findByName("Аня"));
-        System.out.println("findByName(\"Дана\") = " + reg.findByName("Дана"));
-        System.out.println("findByName(\"Бек\") = " + reg.findByName("Бек"));
+        // Аня  — кэш
+        // Дана — список
+        // Бек  —  список
+        System.out.println("findByName(\"Аня\") = " + r.findByName("Аня"));
+        System.out.println("findByName(\"Бек\") = " + r.findByName("Бек"));
+        System.out.println("findByName(\"Вика\") = " + r.findByName("Вика"));
+        System.out.println("findByName(\"Аня\") = " + r.findByName("Аня"));
+        System.out.println("findByName(\"Дана\") = " + r.findByName("Дана"));
+        System.out.println("findByName(\"Бек\") = " + r.findByName("Бек"));
 
         // ===== Крайние случаи =====
-        System.out.println("findByName(\"Нет такого\") = " + reg.findByName("Нет такого"));
+        System.out.println("findByName(\"Нет такого\") = " + r.findByName("Нет такого"));
         try {
-            reg.findByName(null);
+            r.findByName(null);
         } catch (IllegalArgumentException e) {
             System.out.println("findByName(null) → " + e.getMessage());
         }

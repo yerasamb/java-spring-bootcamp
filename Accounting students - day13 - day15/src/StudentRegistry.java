@@ -36,6 +36,9 @@ public class StudentRegistry {
     }
 
     Map<Integer, Integer> gradeFrequency(){
+        // TreeMap, а не HashMap: TreeMap хранит ключи отсортированными,
+        // поэтому оценки выводятся по возрастанию (60, 75, 82, 90).
+        // HashMap порядок не гарантирует.
         Map<Integer, Integer> myMap = new TreeMap<>();
         for(Student i : students){
             int grade = i.grade();
