@@ -85,7 +85,7 @@ public class StudentRegistry {
     PriorityQueue<Student> retakeQueue(){
         Comparator<Student> lowFirst = Comparator.comparingInt(Student::grade)
                 .thenComparing(Student::name);
-        PriorityQueue<Student> myQueue = new PriorityQueue<>();
+        PriorityQueue<Student> myQueue = new PriorityQueue<>(lowFirst);
         for(Student s : students){
             if(s.grade() < 60){
                 myQueue.offer(s);
