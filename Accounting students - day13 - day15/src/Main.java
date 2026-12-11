@@ -84,7 +84,43 @@ public class Main {
 
         c.put("Z", 3);           // мест 2, а элементов 3 → выкинуть самого старого
         System.out.println(c);   // {X=1, Z=3}  ← Y ушёл «в шкаф»
+
+
+        // ===== День 15: очередь на пересдачу =====
+        StudentRegistry q = new StudentRegistry();
+        q.add(new Student("Аня", 90));
+        q.add(new Student("Бек", 45));
+        q.add(new Student("Вика", 55));
+        q.add(new Student("Ерлан", 30));
+        q.add(new Student("Дана", 45));
+
+        PriorityQueue<Student> retake = q.retakeQueue();
+        System.out.println("println(retakeQueue()) = " + retake);
+
+        System.out.print("retakeQueue по poll: ");
+        while (!retake.isEmpty()) {
+            Student s = retake.poll();
+            System.out.print(s.name() + "(" + s.grade() + ") ");
+        }
+        System.out.println();
+        System.out.println("после цикла retake.size() = " + retake.size());
+
+        // крайние случаи: пересдавать некому
+        StudentRegistry allPassed = new StudentRegistry();
+        allPassed.add(new Student("Гульнар", 60));
+        allPassed.add(new Student("Жанна", 95));
+        System.out.println("все сдали: retakeQueue() = " + allPassed.retakeQueue());
+        System.out.println("пустой реестр: retakeQueue() = " + new StudentRegistry().retakeQueue());
+
+        // ===== День 15: последние поиски =====
+        q.findByName("Аня");
+        q.findByName("Бек");
+        q.findByName("Вика");
+        q.findByName("Аня");
+        q.findByName("Дана");
+        System.out.println("recentSearches() = " + q.recentSearches());
+
+        q.findByName("Нет такого");
+        System.out.println("после поиска несуществующего: recentSearches() = " + q.recentSearches());
     }
 }
-
-//1 вопрос я не использовал твой метод

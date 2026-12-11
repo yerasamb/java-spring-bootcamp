@@ -3,6 +3,12 @@ import java.util.*;
 public class StudentRegistry {
     List<Student> students = new ArrayList<>();
     LruCache<String, Student> cache = new LruCache<>(3);
+    // ArrayDeque, а не ArrayList: добавляем в начало (addFirst) и удаляем с конца (removeLast).
+    // У ArrayList add(0, x) сдвигает все элементы вправо — O(n).
+    // ArrayDeque — кольцевой массив: двигается только индекс начала, оба конца за O(1).
+
+    Deque<String> recent = new ArrayDeque<>();
+
 
     void add(Student s){
         if(s == null) throw new IllegalArgumentException("This can not be null");
@@ -54,6 +60,12 @@ public class StudentRegistry {
     Student findByName(String name) {
         if (name == null) throw new IllegalArgumentException("Name can not be null");
 
+
+        recent.remove(name);
+        recent.addFirst(name);
+        if(recent.size() > 3){
+            recent.removeLast();
+        }
         Student cached = cache.get(name);
         if (cached != null) {
             System.out.println("кэш: " + name);
@@ -68,5 +80,22 @@ public class StudentRegistry {
             }
         }
         return null;
+    }
+
+    PriorityQueue<Student> retakeQueue(){
+        Comparator<Student> lowFirst = Comparator.comparingInt(Student::grade)
+                .thenComparing(Student::name);
+        PriorityQueue<Student> myQueue = new PriorityQueue<>();
+        for(Student s : students){
+            if(s.grade() < 60){
+                myQueue.offer(s);
+            }
+        }
+
+        return myQueue;
+    }
+
+    List<String> recentSearches(){
+        return new ArrayList<>(recent);
     }
 }
